@@ -1,0 +1,72 @@
+✅ Public API v2 Complete
+
+## Features Implemented:
+
+✅ Full CRUD REST API (Products)
+✅ GraphQL endpoint with queries and mutations
+✅ JWT Authentication (OAuth2-style)
+✅ API Key authentication
+✅ Webhooks system with event notifications
+✅ Rate limiting (API: 100/min, Auth: 10/min)
+✅ OpenAPI documentation (Swagger UI)
+✅ Postman collection
+✅ Comprehensive README documentation
+
+## Tech Stack:
+
+- Kotlin + Ktor web framework
+- GraphQL-Kotlin for GraphQL support
+- JWT for authentication
+- In-memory storage (ConcurrentHashMap)
+- Kotlinx Serialization for JSON
+
+## API Endpoints:
+
+### Authentication
+- POST /api/v2/auth/login - Get JWT token
+- GET/POST/DELETE /api/v2/api-keys - Manage API keys
+
+### Products (REST)
+- GET /api/v2/products - List all
+- GET /api/v2/products/{id} - Get by ID
+- POST /api/v2/products - Create
+- PUT /api/v2/products/{id} - Update
+- DELETE /api/v2/products/{id} - Delete
+
+### Webhooks
+- GET /api/v2/webhooks - List all
+- GET /api/v2/webhooks/{id} - Get by ID
+- POST /api/v2/webhooks - Create subscription
+- DELETE /api/v2/webhooks/{id} - Delete
+
+### GraphQL
+- GET /api/v2/graphql - Info
+- POST /api/v2/graphql - Execute queries/mutations
+
+### Queries:
+- products
+- product(id)
+- productsByCategory(category)
+
+### Mutations:
+- createProduct(input)
+- updateProduct(id, input)
+- deleteProduct(id)
+
+## Default Credentials:
+
+Username: admin / Password: admin123
+Username: demo / Password: demo123
+
+## Documentation:
+
+- README.md - Complete usage guide
+- OpenAPI spec - src/main/resources/openapi/documentation.yaml
+- Postman collection - postman_collection.json
+
+## To Run:
+
+./gradlew build
+./gradlew run
+
+Server starts on http://localhost:8080

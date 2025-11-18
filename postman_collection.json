@@ -1,0 +1,557 @@
+{
+  "info": {
+    "name": "Citrus API v2",
+    "description": "Complete API collection for Citrus API v2 with REST and GraphQL endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "apiKey",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health & Info",
+      "item": [
+        {
+          "name": "API Info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": ["{{baseUrl}}"],
+              "path": [""]
+            }
+          }
+        },
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["health"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Login (Get JWT Token)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();",
+                  "if (response.accessToken) {",
+                  "    pm.collectionVariables.set('token', response.accessToken);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"admin123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v2", "auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "List API Keys",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/api-keys",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v2", "api-keys"]
+            }
+          }
+        },
+        {
+          "name": "Create API Key",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();",
+                  "if (response.data && response.data.key) {",
+                  "    pm.collectionVariables.set('apiKey', response.data.key);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"My App Key\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/api-keys",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v2", "api-keys"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Products (REST API)",
+      "item": [
+        {
+          "name": "Get All Products",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/products",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v2", "products"]
+            }
+          }
+        },
+        {
+          "name": "Get Product by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/products/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v2", "products", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Product",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Grapefruit Soda\",\n  \"description\": \"Refreshing citrus beverage\",\n  \"price\": 3.99,\n  \"category\": \"beverages\",\n  \"inStock\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/products",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v2", "products"]
+            }
+          }
+        },
+        {
+          "name": "Update Product",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 4.49,\n  \"inStock\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/products/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v2", "products", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Product",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/products/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v2", "products", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get All Products (API Key Auth)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/products",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v2", "products"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Webhooks",
+      "item": [
+        {
+          "name": "List Webhooks",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/webhooks",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v2", "webhooks"]
+            }
+          }
+        },
+        {
+          "name": "Create Webhook",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"https://webhook.site/your-unique-url\",\n  \"events\": [\"product.created\", \"product.updated\", \"product.deleted\"],\n  \"secret\": \"my-webhook-secret\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/webhooks",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v2", "webhooks"]
+            }
+          }
+        },
+        {
+          "name": "Get Webhook by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/webhooks/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v2", "webhooks", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Webhook",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/webhooks/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v2", "webhooks", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "GraphQL",
+      "item": [
+        {
+          "name": "GraphQL Info",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/graphql",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v2", "graphql"]
+            }
+          }
+        },
+        {
+          "name": "Query All Products",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"{ products { id name description price category inStock } }\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/graphql",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v2", "graphql"]
+            }
+          }
+        },
+        {
+          "name": "Query Product by ID",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query GetProduct($id: String!) { product(id: $id) { id name description price category inStock } }\",\n  \"variables\": {\n    \"id\": \"your-product-id\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/graphql",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v2", "graphql"]
+            }
+          }
+        },
+        {
+          "name": "Query Products by Category",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query GetProductsByCategory($category: String!) { productsByCategory(category: $category) { id name description price inStock } }\",\n  \"variables\": {\n    \"category\": \"beverages\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/graphql",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v2", "graphql"]
+            }
+          }
+        },
+        {
+          "name": "Mutation Create Product",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation CreateProduct($input: CreateProductInput!) { createProduct(input: $input) { id name description price category inStock } }\",\n  \"variables\": {\n    \"input\": {\n      \"name\": \"Orange Marmalade\",\n      \"description\": \"Sweet citrus spread\",\n      \"price\": 5.99,\n      \"category\": \"spreads\",\n      \"inStock\": true\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/graphql",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v2", "graphql"]
+            }
+          }
+        },
+        {
+          "name": "Mutation Update Product",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation UpdateProduct($id: String!, $input: UpdateProductInput!) { updateProduct(id: $id, input: $input) { id name description price category inStock } }\",\n  \"variables\": {\n    \"id\": \"your-product-id\",\n    \"input\": {\n      \"price\": 6.99\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/graphql",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v2", "graphql"]
+            }
+          }
+        },
+        {
+          "name": "Mutation Delete Product",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation DeleteProduct($id: String!) { deleteProduct(id: $id) }\",\n  \"variables\": {\n    \"id\": \"your-product-id\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/graphql",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v2", "graphql"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
